@@ -1,57 +1,57 @@
+
 import { useState } from 'react'
 import './App.css'
 
-function App(){
+function App() {
 
+  const [Tabelab, setTabelab] = useState([
 
-  const [Tabelab, setTabelab] =useState([
-    {Posicao:1, nome:"Vasco da Gama", pontos:67},
-    {Posicao:2, nome:"Barcelona", pontos:65},
-    {Posicao:3, nome:"Ibis", pontos:64},
-    {Posicao:4, nome:"Palmeiras", pontos:60},
-    {Posicao:5, nome:"Real Madruga", pontos:57}
-  ]);
+  ])
 
-  return(
+  const [nome, setNome] = useState("")
 
-    <body>
+  function adicionar() {
+    setTabelab([...Tabelab, { nome: nome }])
+    setNome("")
+  }
 
-      
-      <div class='principal'>
+  return (
+    <div className='principal'>
 
       <header>
-        <h1>Tabela do brasileirão</h1>
+        <div className='cardtitle'>
+          <h1 className='title'>Lista de Nomes</h1>
+        </div>
       </header>
 
+      <div className='cadnome'>
+        <input type='text' className='espaçonome' placeholder='Digite seu nome...' value={nome} onChange={(e) => setNome(e.target.value)}/>
 
+        <button className='botão' onClick={adicionar}>
+          <h2 className='txtbotão'>CADASTRAR</h2>
+        </button>
       </div>
 
       <section className='tabela'>
-          <table>
+        <table>
+          <thead>
+            <tr>
+              <th>NOME</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {Tabelab.map((Tabela) =>
               <tr>
-                <th>Posição</th>
-                <th>Nome</th>
-                <th>Pontos</th>
+                <td>{Tabela.nome}</td>
               </tr>
-
-              <tbody>
-                {Tabelab.map((Tabela)=>
-                <tr key={Tabela.Posicao}>
-                    <td>{Tabela.Posicao}</td>
-                    <td>{Tabela.nome}</td>
-                    <td>{Tabela.pontos}</td>
-
-                </tr>
-                )}
-              </tbody>
-          </table>
+            )}
+          </tbody>
+        </table>
       </section>
-      
 
-    </body>
-    
-
+    </div>
   )
 }
 
-export default App;
+export default App
